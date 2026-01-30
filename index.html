@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCraft | Digital Content Creator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { overflow-x:hidden; }
+body { font-family:'Outfit',sans-serif; background:#f8fafb; color:#0f172a; line-height:1.65; overflow-x:hidden; width:100%; }
+img { max-width:100%; height:auto; display:block; }
+img[src=""], img:not([src]) { opacity:0; }
+
+header { background:rgba(248,250,251,0.92); backdrop-filter:blur(14px); position:sticky; top:0; z-index:1000; border-bottom:1px solid rgba(15,23,42,0.06); }
+.header-inner { max-width:1200px; margin:0 auto; padding:22px 32px; display:flex; align-items:center; justify-content:space-between; }
+.logo { font-family:'Instrument Serif',serif; font-size:28px; font-weight:400; color:#0f172a; letter-spacing:-0.01em; }
+.nav { display:flex; gap:36px; list-style:none; }
+.nav a { color:#475569; text-decoration:none; font-weight:500; font-size:15px; transition:color .2s; }
+.nav a:hover { color:#0d9488; }
+.btn { padding:12px 26px; background:#0f172a; color:#fff; border:none; border-radius:8px; font-family:'Outfit',sans-serif; font-weight:600; cursor:pointer; text-decoration:none; display:inline-block; transition:transform .2s, box-shadow .2s; }
+.btn:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(15,23,42,0.18); }
+.btn-alt { background:#0d9488; color:#fff; }
+.btn-alt:hover { box-shadow:0 10px 28px rgba(13,148,136,0.35); }
+.menu-btn { display:none; flex-direction:column; gap:6px; background:none; border:none; cursor:pointer; padding:6px; }
+.menu-btn span { width:24px; height:2px; background:#0f172a; border-radius:1px; }
+
+.hero { padding:110px 32px 90px; text-align:center; background:linear-gradient(180deg,#f1f5f9 0%,#f8fafb 100%); }
+.hero h1 { font-family:'Instrument Serif',serif; font-size:clamp(48px,7.5vw,80px); font-weight:400; line-height:1.08; letter-spacing:-0.02em; max-width:880px; margin:0 auto 28px; color:#0f172a; }
+.hero .accent { color:#0d9488; font-style:italic; }
+.hero p { font-size:19px; color:#64748b; max-width:520px; margin:0 auto 44px; font-weight:400; }
+.hero .btns { display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+
+.bento { padding:0 32px 100px; max-width:1200px; margin:0 auto; }
+.bento-grid { display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:auto auto; gap:18px; }
+.bento-item { border-radius:14px; overflow:hidden; position:relative; min-height:200px; box-shadow:0 4px 20px rgba(15,23,42,0.08); }
+.bento-item img { width:100%; height:100%; object-fit:cover; }
+.bento-item .overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(15,23,42,0.75),transparent 55%); display:flex; align-items:flex-end; padding:22px; }
+.bento-item .overlay span { color:#fff; font-family:'Outfit',sans-serif; font-weight:600; font-size:17px; letter-spacing:0.01em; }
+.bento-item:nth-child(1) { grid-column:span 2; grid-row:span 2; min-height:420px; }
+.bento-item:nth-child(2) { grid-column:span 2; min-height:200px; }
+.bento-item:nth-child(3) { min-height:200px; }
+.bento-item:nth-child(4) { min-height:200px; }
+.bento-item:nth-child(5) { grid-column:span 2; min-height:200px; }
+.bento-item:hover { transform:scale(1.02); transition:transform .3s; box-shadow:0 12px 36px rgba(15,23,42,0.12); }
+
+.services { padding:100px 32px; background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%); color:#fff; }
+.section-wrap { max-width:1200px; margin:0 auto; }
+.section-wrap h2 { font-family:'Instrument Serif',serif; font-size:clamp(38px,5vw,52px); font-weight:400; letter-spacing:-0.01em; margin-bottom:14px; }
+.section-wrap .sub { color:rgba(255,255,255,0.6); font-size:17px; margin-bottom:48px; }
+.svc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+.svc-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:38px; transition:background .2s, border-color .2s; }
+.svc-card:hover { background:rgba(255,255,255,0.08); border-color:rgba(13,148,136,0.4); }
+.svc-card h3 { font-family:'Outfit',sans-serif; font-size:21px; font-weight:700; margin-bottom:12px; color:#fff; }
+.svc-card p { color:rgba(255,255,255,0.72); font-size:15px; line-height:1.65; }
+
+.about { padding:100px 32px; background:#fff; }
+.about-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.about h2 { font-family:'Instrument Serif',serif; font-size:clamp(38px,4vw,50px); font-weight:400; letter-spacing:-0.01em; margin-bottom:22px; color:#0f172a; }
+.about p { color:#64748b; font-size:17px; margin-bottom:16px; line-height:1.7; }
+.about .stat-row { display:flex; gap:44px; margin-top:34px; }
+.about .stat { font-family:'Outfit',sans-serif; font-size:42px; font-weight:800; color:#0d9488; line-height:1; letter-spacing:-0.02em; }
+.about .stat-label { font-size:14px; color:#94a3b8; margin-top:6px; font-weight:500; }
+.about-img { border-radius:18px; overflow:hidden; box-shadow:0 20px 50px rgba(15,23,42,0.1); }
+
+.testimonials-sec { padding:100px 32px; background:#f1f5f9; }
+.test-wrap { max-width:1200px; margin:0 auto; }
+.test-wrap h2 { font-family:'Instrument Serif',serif; font-size:clamp(38px,4vw,50px); font-weight:400; margin-bottom:14px; text-align:center; color:#0f172a; }
+.test-wrap .sub { text-align:center; color:#64748b; font-size:17px; margin-bottom:48px; }
+.test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+.test-card { background:#fff; border-radius:14px; padding:34px; box-shadow:0 2px 16px rgba(15,23,42,0.06); border:1px solid rgba(15,23,42,0.04); transition:box-shadow .2s, border-color .2s; }
+.test-card:hover { box-shadow:0 12px 40px rgba(15,23,42,0.08); border-color:rgba(13,148,136,0.15); }
+.test-card p { font-size:16px; color:#475569; line-height:1.72; margin-bottom:24px; font-style:italic; }
+.test-card .author { font-weight:600; color:#0f172a; font-size:15px; }
+.test-card .role { font-size:14px; color:#94a3b8; margin-top:4px; }
+
+.clients-strip { padding:64px 32px; background:#fff; border-top:1px solid rgba(15,23,42,0.06); }
+.clients-inner { max-width:1200px; margin:0 auto; text-align:center; }
+.clients-inner h3 { font-family:'Outfit',sans-serif; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.14em; color:#94a3b8; margin-bottom:28px; }
+.clients-logos { display:flex; flex-wrap:wrap; justify-content:center; gap:42px; align-items:center; }
+.clients-logos span { font-size:17px; font-weight:500; color:#94a3b8; }
+
+.cta-section { padding:100px 32px; background:linear-gradient(135deg,#0d9488,#0f766e); text-align:center; color:#fff; }
+.cta-section h2 { font-family:'Instrument Serif',serif; font-size:clamp(38px,5vw,52px); font-weight:400; margin-bottom:16px; }
+.cta-section p { font-size:18px; opacity:.96; margin-bottom:34px; }
+.cta-section .btn { background:#fff; color:#0d9488; }
+.cta-section .btn:hover { background:#f8fafb; }
+
+footer { background:#0f172a; color:#fff; padding:64px 32px 36px; }
+.footer-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+.footer-inner h4 { font-family:'Outfit',sans-serif; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.12em; margin-bottom:16px; color:rgba(255,255,255,0.45); }
+.footer-inner p, .footer-inner a { color:rgba(255,255,255,0.72); text-decoration:none; font-size:15px; display:block; margin-bottom:8px; transition:color .2s; }
+.footer-inner a:hover { color:#5eead4; }
+.footer-bottom { text-align:center; padding-top:28px; border-top:1px solid rgba(255,255,255,0.08); color:rgba(255,255,255,0.45); font-size:14px; }
+
+@media (max-width:900px) {
+  .bento-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .bento-item:nth-child(1) { grid-column:span 2; grid-row:span 1; min-height:280px; }
+  .bento-item:nth-child(2) { grid-column:span 2; }
+  .bento-item:nth-child(5) { grid-column:span 2; }
+  .svc-grid { grid-template-columns:1fr; }
+  .about-inner { grid-template-columns:1fr; gap:48px; }
+  .test-grid { grid-template-columns:1fr; }
+  .footer-inner { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:768px) {
+  .nav { position:fixed; top:0; right:-100%; width:80%; max-width:320px; height:100vh; background:#f8fafb; flex-direction:column; padding:80px 24px 24px; gap:24px; transition:right .3s; z-index:999; box-shadow:-4px 0 24px rgba(15,23,42,0.08); }
+  .nav.active { right:0; }
+  .menu-btn { display:flex; }
+  .hero { padding:70px 20px 60px; background:linear-gradient(180deg,#e2e8f0 0%,#f8fafb 100%); }
+  .bento { padding:0 20px 60px; }
+  .services, .about, .testimonials-sec { padding:60px 20px; }
+  .about .stat-row { flex-wrap:wrap; gap:24px; }
+  .clients-strip { padding:40px 20px; }
+  .footer-inner { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo">PixelCraft</div>
+    <ul class="nav" id="nav">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-alt" href="#contact">Start a Project</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <h1>We create <span class="accent">digital experiences</span> that connect.</h1>
+  <p>Video, motion, and brand content for forward-thinking brands and creators.</p>
+  <div class="btns">
+    <a class="btn" href="#work">View Work</a>
+    <a class="btn btn-alt" href="#contact">Get in Touch</a>
+  </div>
+</section>
+
+<section class="bento" id="work">
+  <div class="bento-grid">
+    <div class="bento-item">
+      <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80" alt="Social content">
+      <div class="overlay"><span>Social & Reels</span></div>
+    </div>
+    <div class="bento-item">
+      <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80" alt="Brand campaign">
+      <div class="overlay"><span>Brand Campaign</span></div>
+    </div>
+    <div class="bento-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Motion">
+      <div class="overlay"><span>Motion</span></div>
+    </div>
+    <div class="bento-item">
+      <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&q=80" alt="Podcast">
+      <div class="overlay"><span>Podcast Art</span></div>
+    </div>
+    <div class="bento-item">
+      <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&q=80" alt="Event">
+      <div class="overlay"><span>Event Content</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-wrap">
+    <h2>What we do</h2>
+    <p class="sub">End-to-end content creation for every channel.</p>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <h3>Video & Reels</h3>
+        <p>Short-form video, UGC-style content, and social reels that stop the scroll.</p>
+      </div>
+      <div class="svc-card">
+        <h3>Motion & Animation</h3>
+        <p>Motion graphics, explainers, and animated brand assets.</p>
+      </div>
+      <div class="svc-card">
+        <h3>Brand Content</h3>
+        <p>Campaigns, lookbooks, and visual identity that tells your story.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <h2>Independent studio. Big ideas.</h2>
+      <p>We're a small team of creators who believe great content comes from clarity and craft. From concept to delivery, we partner with brands and creators who want to stand out.</p>
+      <div class="stat-row">
+        <div><div class="stat">8+</div><div class="stat-label">Years creating</div></div>
+        <div><div class="stat">200+</div><div class="stat-label">Projects shipped</div></div>
+      </div>
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80" alt="Studio">
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-sec">
+  <div class="test-wrap">
+    <h2>What clients say</h2>
+    <p class="sub">Trusted by brands and creators worldwide</p>
+    <div class="test-grid">
+      <div class="test-card">
+        <p>"PixelCraft delivered exactly what we needed — on brand, on time, and way above expectations. Our engagement shot up after the new reels."</p>
+        <div class="author">Maya Chen</div>
+        <div class="role">Head of Marketing, Flow App</div>
+      </div>
+      <div class="test-card">
+        <p>"We've worked with a lot of content studios. This team gets the brief fast and brings ideas we didn't even think of. Highly recommend."</p>
+        <div class="author">James Park</div>
+        <div class="role">Creative Director, Atlas Brand</div>
+      </div>
+      <div class="test-card">
+        <p>"From concept to final cut, the process was smooth. The motion work they did for our product launch was stunning. Will work with them again."</p>
+        <div class="author">Sarah Webb</div>
+        <div class="role">Founder, Nudge Labs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients-strip">
+  <div class="clients-inner">
+    <h3>Trusted by</h3>
+    <div class="clients-logos">
+      <span>Flow App</span>
+      <span>Atlas Brand</span>
+      <span>Nudge Labs</span>
+      <span>Venture Studio</span>
+      <span>Peak Creative</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <h2>Ready to create something new?</h2>
+  <p>Tell us about your project and we'll get back within 24 hours.</p>
+  <a class="btn" href="mailto:hello@pixelcraft.studio">hello@pixelcraft.studio</a>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>PixelCraft</h4>
+      <p>Digital content studio. Video, motion, and brand content.</p>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">LinkedIn</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="mailto:hello@pixelcraft.studio">hello@pixelcraft.studio</a>
+      <a href="tel:+15551234567">+1 (555) 123-4567</a>
+      <p>123 Creative Lane, Studio City</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2025 PixelCraft. All rights reserved.</p></div>
+</footer>
+
+<script>
+document.getElementById('menuBtn').addEventListener('click', function(){ document.getElementById('nav').classList.toggle('active'); });
+document.querySelectorAll('.nav a').forEach(function(a){ a.addEventListener('click', function(){ document.getElementById('nav').classList.remove('active'); }); });
+</script>
+</body>
+</html>
